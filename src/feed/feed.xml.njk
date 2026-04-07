@@ -1,10 +1,7 @@
 ---
-permalink: feed.xml
+permalink: /feed/feed.xml
 eleventyExcludeFromCollections: true
 date: Last Modified
-metadata:
-  author:
-    email: myemailaddress@example.com
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -12,18 +9,18 @@ metadata:
   <subtitle>{{ site.description }}</subtitle>
   <link href="{{ site.url + page.url }}" rel="self"/>
   <link href="{{ site.url }}"/>
-  {%- for post in collections.posts.slice(0,1) | sort(true, false, 'updated_at') %}
-  <updated>{{ post.updated_at }}</updated>
+  {%- for post in collections.posts.slice(0, 1) | sort(true, false, "updated_at") %}
+  <updated>{{ (post.updated_at or post.published_at) | isoDateTime }}</updated>
   {%- endfor %}
   <id>{{ site.url }}/</id>
   <author>
-    <name>{{ collections.authors[0].name }}</name>
+    <name>{{ collections.authors[0].name if collections.authors and collections.authors[0] else site.title }}</name>
   </author>
   {%- for post in collections.posts %}
   <entry>
     <title>{{ post.title }}</title>
     <link href="{{ site.url + post.url }}"/>
-    <updated>{{ post.updated_at }}</updated>
+    <updated>{{ (post.updated_at or post.published_at) | isoDateTime }}</updated>
     <id>{{ site.url + post.url }}</id>
     <content type="html">{{ post.html | htmlToAbsoluteUrls(site.url + page.url) }}</content>
   </entry>

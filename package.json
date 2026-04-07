@@ -1,14 +1,14 @@
 {
   "name": "eleventy-starter-ghost",
   "version": "1.0.0",
-  "description": "A starter template to build websites with Ghost & Eleventy",
-  "main": ".eleventy.js",
+  "description": "A simplified Ghost + Eleventy 3.1.2 starter using ESM, Nunjucks, and Luxon",
+  "type": "module",
+  "main": "eleventy.config.js",
   "scripts": {
-    "start": "yarn run dev",
-    "dev": "cross-env ELEVENTY_ENV=dev eleventy --serve",
-    "build": "cross-env ELEVENTY_ENV=prod eleventy",
-    "test": "yarn run build",
-    "lint": "eslint . --ext .js --cache"
+    "start": "npm run dev",
+    "dev": "eleventy --serve",
+    "build": "ELEVENTY_ENV=prod eleventy",
+    "test": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -30,20 +30,14 @@
   },
   "homepage": "https://github.com/TryGhost/eleventy-starter-ghost#readme",
   "dependencies": {
-    "@11ty/eleventy": "^0.11.0",
-    "@11ty/eleventy-plugin-rss": "^1.1.1",
-    "@tryghost/content-api": "^1.4.4",
-    "@tryghost/helpers": "^1.1.6",
-    "clean-css": "^4.2.1",
-    "cross-env": "^7.0.0",
-    "dotenv": "^8.0.0",
-    "eleventy-plugin-lazyimages": "liamfiddler/eleventy-plugin-lazyimages",
-    "eleventy-plugin-local-images": "^0.4.0",
-    "eslint-utils": "3.0.0",
-    "html-minifier": "^4.0.0"
+    "@11ty/eleventy": "3.1.2",
+    "@11ty/eleventy-plugin-rss": "^2.0.3",
+    "@tryghost/content-api": "^1.11.21",
+    "clean-css": "^5.3.3",
+    "dotenv": "^16.4.7",
+    "luxon": "^3.5.0"
   },
   "devDependencies": {
-    "eslint": "7.32.0",
-    "eslint-plugin-ghost": "2.11.0"
+    "@types/node": "^25.2.3"
   }
 }
