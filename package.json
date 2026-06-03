@@ -30,7 +30,7 @@
   },
   "homepage": "https://github.com/TryGhost/eleventy-starter-ghost#readme",
   "dependencies": {
-    "@11ty/eleventy": "3.1.2",
+    "@11ty/eleventy": "^3.1.6",
     "@11ty/eleventy-plugin-rss": "^2.0.3",
     "@tryghost/content-api": "^1.11.21",
     "clean-css": "^5.3.3",
@@ -39,5 +39,10 @@
   },
   "devDependencies": {
     "@types/node": "^25.2.3"
-  }
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11.14.0"
+  },
+  "packageManager": "npm@11.14.0"
 }
